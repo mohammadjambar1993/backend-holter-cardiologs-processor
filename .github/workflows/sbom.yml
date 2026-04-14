@@ -1,0 +1,15 @@
+name: React SBOM & Vulnerability Scan
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy-dev:
+    name: Deploy to Development
+    uses: myantandco/myant-mhds-ci-cd-pipelines/.github/workflows/reusable-sbom-python-ecs.yml@main
+    with:
+      deployment_config_path: deployment/deployment.json
+    secrets:
+      MYANT_PYPI_USERNAME: ${{ secrets.MYANT_PYPI_USERNAME }}
+      MYANT_PYPI_PASSWORD: ${{ secrets.MYANT_PYPI_PASSWORD }}
+

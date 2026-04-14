@@ -1,0 +1,32 @@
+name: Deploy
+on:
+  workflow_dispatch:
+    inputs:
+      env:
+        description: 'Deployment environment'
+        required: true
+        type: choice
+        options:
+          - dev
+          - stag
+          - prod
+      version:
+        description: 'Version number (e.g. 2.4.1 or latest)'
+        required: true
+        default: latest
+
+jobs:
+  deploy-dev:
+    name: Deploy to Development
+    uses: myantandco/myant-mhds-ci-cd-pipelines/.github/workflows/reusable-deploy-python-ecs.yml@main
+    with:
+      environment: ${{ github.event.inputs.env }}
+      deployment_config_path: deployment/deployment.json
+      version: ${{ github.event.inputs.version }}
+    secrets:
+      AWS_ACCOUNT: ${{ secrets.DEV_AWS_ACCOUNT }}
+      AWS_ROLE_TO_ASSUME: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+      SLACK_CHANNEL: ${{ secrets.SLACK_CHANNEL }}
+      DEVOPS_SLACK_WEBHOOK: ${{ secrets.DEVOPS_SLACK_WEBHOOK }}
+      
+

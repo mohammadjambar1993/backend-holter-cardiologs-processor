@@ -1,0 +1,9 @@
+boto3==1.40.36
+botocore==1.40.36
+myant_data_parsers==1.2.6
+mlabs_holter_processing==0.2.2.6
+numpy==2.4.4
+pyedflib==0.1.42
+pytz~=2026.1.post1
+requests==2.33.1
+scipy~=1.17.1

@@ -1,0 +1,25 @@
+name: Version, Build, and Deploy to Dev
+on:
+  push:
+    branches:
+      - main
+      - release/**
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy-dev:
+    name: Deploy to Development
+    uses: myantandco/myant-mhds-ci-cd-pipelines/.github/workflows/reusable-build-deploy-python-ecs.yml@main
+    with:
+      environment: dev
+      deployment_config_path: deployment/deployment.json
+    secrets:
+      AWS_ACCOUNT: ${{ secrets.DEV_AWS_ACCOUNT }}
+      AWS_ROLE_TO_ASSUME: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+      SLACK_CHANNEL: ${{ secrets.SLACK_CHANNEL }}
+      DEVOPS_SLACK_WEBHOOK: ${{ secrets.DEVOPS_SLACK_WEBHOOK }}
+      MYANT_PYPI_USERNAME: ${{ secrets.MYANT_PYPI_USERNAME }}
+      MYANT_PYPI_PASSWORD: ${{ secrets.MYANT_PYPI_PASSWORD }}

@@ -1,0 +1,26 @@
+{
+    "function_name": "Holter Processor",
+    "architecture": "x86_64",
+    "python_version": "3.12",
+    "dev": {
+        "aws_region": "us-east-1",
+        "ecr": "holter-processor",
+        "ecs_cluster": "holter",
+        "ecs_service": "holter-processor-service",
+        "ecs_task_definition": "holter-processor"
+    },
+    "stag": {
+        "aws_region": "us-east-2",
+        "ecr": "holter-processor",
+        "ecs_cluster": "holter-service",
+        "ecs_service": "holter-processor-service",
+        "ecs_task_definition": "holter-processor"
+    },
+    "prod": {
+        "aws_region": "ca-central-1",
+        "ecr": "holter-processor",
+        "ecs_cluster": "holter",
+        "ecs_service": "holter-processor-service",
+        "ecs_task_definition": "holter-processor"
+    }
+}
